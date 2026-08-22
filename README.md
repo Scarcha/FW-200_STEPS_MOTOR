@@ -1,6 +1,6 @@
 # Firmware — Sistema de Autoenfoque Motorizado
 
-Firmware para el control de movimiento del subsistema de autoenfoque (STM32 Nucleo, fase de banco de pruebas). Ver `docs/` para el diseño detallado antes de tocar código.
+Firmware para el control de movimiento del subsistema de autoenfoque. Ver `docs/` para el diseño detallado antes de tocar código.
 
 ## Estado del proyecto
 
@@ -9,22 +9,25 @@ Firmware para el control de movimiento del subsistema de autoenfoque (STM32 Nucl
 ## Estructura
 
 ```
-app/       ← lógica portable (sin dependencias de hardware)
-hal_bsp/   ← capa de hardware, específica de STM32 (se reemplaza al migrar a Raspberry Pi)
-test/      ← tests de la lógica pura, corren en PC sin hardware
+app/       ← lógica de control (sin dependencias de GPIO directo)
+hal_bsp/   ← capa de hardware, GPIO de la Raspberry Pi 5 (gpiozero + lgpio)
+test/      ← tests de la lógica pura, corren sin hardware real
 docs/      ← decisiones de diseño
 ```
 
-## Hardware objetivo (fase actual)
+## Hardware objetivo
 
-- STM32 Nucleo
+- Raspberry Pi 5
 - Driver A4988 + motor NEMA17 (200 pasos/vuelta)
 - Husillo T8 + tuerca antibacklash, avance 8mm/vuelta
 - Microswitch de home
 - Microstepping: 1/16
+- Lenguaje: Python — librería GPIO: gpiozero (backend lgpio)
 
 ## Documentación de diseño
 
-1. [`docs/01-arquitectura.md`](docs/01-arquitectura.md) — capas del firmware, qué se porta y qué no
+1. [`docs/01-arquitectura.md`](docs/01-arquitectura.md) — plataforma, capas del firmware
 2. [`docs/02-motion-profile.md`](docs/02-motion-profile.md) — interfaces, constantes, homing
 3. [`docs/03-calibracion-backlash.md`](docs/03-calibracion-backlash.md) — auto-calibración empírica
+4. [`docs/04-state-machine.md`](docs/04-state-machine.md) — estados y transiciones
+5. [`docs/05-scanning-fases.md`](docs/05-scanning-fases.md) — fases internas del autoenfoque

@@ -20,7 +20,7 @@ El backlash real depende del ensamble físico (juego del acople, ajuste de la tu
 
 ## Dónde se guarda
 
-`hal_bsp/calibration_store` — persistencia en memoria no volátil (NVS/flash), para no recalibrar en cada arranque.
+`hal_bsp/calibration_store` — persistencia en un archivo local (JSON o SQLite) en el filesystem de la Raspberry Pi, para no recalibrar en cada arranque.
 
 ## Pendiente de decidir
 
