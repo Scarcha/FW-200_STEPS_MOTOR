@@ -3,7 +3,7 @@ from app.motion_profile import MotionProfile
 
 class AutofocusAlgorithm:
     UMBRAL_CONVERGENCIA_MM = 0.005
-    def __init__(self, motion: MotionProfile, score_fn: Callable[[], float], coarse_step_mm: float=1.0):
+    def __init__(self, motion: MotionProfile, score_fn: Callable[[], float], coarse_step_mm: float=0.3):
         self.motion = motion
         self.score_fn = score_fn
         self.coarse_step_mm = coarse_step_mm

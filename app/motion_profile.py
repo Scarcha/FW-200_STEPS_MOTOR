@@ -5,7 +5,7 @@ from app.calibration_store import CalibrationStore
 
 class MotionProfile:
     PASOS_POR_MM = 400
-    RECORRIDO_MAXIMO_MM = 200
+    RECORRIDO_MAXIMO_MM = 80
     margen_seguridad = 1.5
     BACKOFF_MM = 3
     CALIBRATION_ITER = 5
@@ -34,10 +34,10 @@ class MotionProfile:
         return steps
 
     def motion_home(self) -> int:
-        if not self.motor.enable():
+        if self.motor.enable() == -1:
             return -1
         if self.sensor.is_triggered():
-            if not self.motor.set_direction("forward"):
+            if self.motor.set_direction("forward") == -1:
                 return -1
             steps = self._mm_to_steps(self.BACKOFF_MM)
             self.motor.step(steps)
