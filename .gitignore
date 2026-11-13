@@ -3,3 +3,5 @@ build/
 *.o
 *.elf
 .vscode/
+__pycache__/
+.env

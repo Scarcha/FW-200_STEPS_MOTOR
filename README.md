@@ -31,3 +31,6 @@ docs/      ← decisiones de diseño
 3. [`docs/03-calibracion-backlash.md`](docs/03-calibracion-backlash.md) — auto-calibración empírica
 4. [`docs/04-state-machine.md`](docs/04-state-machine.md) — estados y transiciones
 5. [`docs/05-scanning-fases.md`](docs/05-scanning-fases.md) — fases internas del autoenfoque
+6. [`docs/06-gpios.md`](docs/06-gpios.md) — asignación de pines
+7. [`docs/07-A4988.md`](docs/07-A4988.md) — conexión del driver
+8. [`docs/08-firmware-servicio.md`](docs/08-firmware-servicio.md) — firmware de servicio (`folarad.py`)

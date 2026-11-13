@@ -29,6 +29,10 @@ class StepperDriver:
     def abort(self):
         self._abort = True
 
+    def clear_abort(self):
+        """Descarta un abort que llegó cuando el motor no estaba moviéndose."""
+        self._abort = False
+
     def set_direction(self, direction: str) -> int:
         if direction == "forward":
             self.dir_pin.on()

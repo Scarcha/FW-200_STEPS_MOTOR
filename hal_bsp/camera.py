@@ -5,16 +5,18 @@ import shutil
 import subprocess
 from datetime import datetime
 
-from picamera2 import Picamera2
+from picamera2 import Picamera2, Preview
 from picamera2.encoders import H264Encoder, Encoder
 from picamera2.outputs import FfmpegOutput, FileOutput
 
 RAM_DIR = "/dev/shm"
-PREFIJO_RAW = "spectra_raw_"
+PREFIJO_RAW = "folara_raw_"
 
 
 class Camera:
-    def __init__(self, resolution=(1332, 990), fps=120, output_dir="~/videos"):
+    def __init__(self, resolution=(1332, 990), fps=120, output_dir="~/videos",
+                 preview=None, preview_window=(0, 0, 1920, 1080)):
+        """preview: None, "qtgl" (con escritorio) o "drm" (solo consola)."""
         self.resolution = resolution
         self.fps = fps
         self.output_dir = os.path.expanduser(output_dir)
@@ -26,11 +28,26 @@ class Camera:
         frame_us = int(1_000_000 / fps)
         config = self.picam2.create_video_configuration(
             main={"size": self.resolution, "format": "YUV420"},
+            # Fija el modo del sensor; si no, Picamera2 elige 2028x1520 (~40 fps)
+            sensor={"output_size": self.resolution, "bit_depth": 10},
             controls={"FrameDurationLimits": (100, frame_us), "AeEnable": True},
         )
         self.picam2.configure(config)
+        if preview:
+            x, y, w, h = preview_window
+            tipo = {"qtgl": Preview.QTGL, "drm": Preview.DRM}[preview]
+            self.picam2.start_preview(tipo, x=x, y=y, width=w, height=h)
         self.picam2.start()
         
+
+    def set_overlay(self, rgba):
+        """Imagen RGBA que se dibuja sobre la vista previa."""
+        self.picam2.set_overlay(rgba)
+
+    def close(self):
+        self.picam2.stop_preview()
+        self.picam2.stop()
+        self.picam2.close()
 
     def capture_frame(self):
         frame = self.picam2.capture_array("main")

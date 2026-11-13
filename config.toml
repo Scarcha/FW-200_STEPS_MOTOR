@@ -1,0 +1,39 @@
+# Configuración del firmware Folara (folarad.py).
+# Los secretos (HMAC_SECRET, MEASUREMENTS_API_URL) van en .env, fuera de git.
+
+[dispositivo]
+id = 1
+identificador = "folara-01"
+
+[motor]
+pasos_por_mm = 1600            # T8x2, 200 pasos/vuelta, 1/16
+recorrido_max_mm = 120         # límite por software lejos del home
+velocidad_homing_mm_s = 5.0    # primera aproximación al microswitch
+velocidad_homing_lento_mm_s = 1.0  # segunda aproximación, la que fija el cero
+retroceso_homing_mm = 3.0
+posicion_inicial_mm = 37.4     # adonde va tras el homing; 0 = se queda en el home
+velocidad_jog_mm_s = 0.2       # al mantener un botón de dirección
+velocidad_jog_rapida_mm_s = 3.0  # tras mantenerlo segundos_hasta_rapida; igual a la de arriba = sin cambio
+segundos_hasta_rapida = 2.0
+holgura_mm = 0.0               # backlash al invertir; actualizar tras recalibrar con la tuerca nueva
+
+[gpio]                         # numeración BCM
+alejar = 5                     # botón: aleja el carro del home
+acercar = 6                    # botón: acerca el carro al home
+segmentos = [13, 19, 26, 16]   # botones segmento 1, 2, 3, 4
+leds = 12                      # salida que enciende los LED de la tapa
+leds_activo_alto = true
+
+[camara]
+resolucion = [1332, 990]
+fps = 30
+vista_previa = "qtgl"          # "qtgl" con escritorio, "drm" en consola
+ventana = [0, 0, 1920, 1080]   # x, y, ancho, alto en el monitor
+
+[api]
+timeout_s = 30
+reintento_min_s = 5
+reintento_max_s = 300
+
+[datos]
+carpeta = "~/folara_datos"    # registros.csv, pendientes.jsonl, rechazados.jsonl

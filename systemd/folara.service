@@ -1,0 +1,30 @@
+# Servicio de usuario: corre dentro de la sesión de escritorio para poder abrir
+# la ventana de video en el monitor.
+#
+# Instalar (en la Pi, como el usuario que inicia el escritorio):
+#   mkdir -p ~/.config/systemd/user
+#   cp systemd/folara.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload
+#   systemctl --user enable --now folara
+# Ver el log:
+#   journalctl --user -u folara -f
+
+[Unit]
+Description=Folara - firmware de campo
+StartLimitIntervalSec=300
+StartLimitBurst=10
+
+[Service]
+Type=simple
+WorkingDirectory=%h/FW-200_STEPS_MOTOR
+Environment=PYTHONUNBUFFERED=1
+Environment=WAYLAND_DISPLAY=wayland-0
+Environment=DISPLAY=:0
+# Espera a que el escritorio esté listo antes de abrir la ventana
+ExecStartPre=/bin/sh -c 'for i in $(seq 60); do [ -S "$XDG_RUNTIME_DIR/wayland-0" ] && exit 0; sleep 1; done; exit 1'
+ExecStart=/usr/bin/python3 %h/FW-200_STEPS_MOTOR/folarad.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target
