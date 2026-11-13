@@ -33,6 +33,7 @@ class Carro(threading.Thread):
         self.v_jog_rapida = cfg["velocidad_jog_rapida_mm_s"]
         self.t_rapida = cfg["segundos_hasta_rapida"]
         self.holgura = round(cfg["holgura_mm"] * self.pasos_mm)
+        self.invertir = bool(cfg.get("invertir_direccion", False))
 
         self._ordenes = queue.Queue()
         self._fin = threading.Event()
@@ -120,7 +121,8 @@ class Carro(threading.Thread):
         if v_mm_s != self._v_actual:
             self.motor.set_speed_mm_s(v_mm_s, pasos_por_mm=self.pasos_mm)
             self._v_actual = v_mm_s
-        self.motor.set_direction("forward" if sentido == ALEJAR else "backward")
+        adelante = (sentido == ALEJAR) != self.invertir
+        self.motor.set_direction("forward" if adelante else "backward")
         if sentido != self._sentido:
             self._holgura_pendiente = self.holgura if self._sentido is not None else 0
             self._sentido = sentido

@@ -15,12 +15,13 @@ posicion_inicial_mm = 37.4     # adonde va tras el homing; 0 = se queda en el ho
 velocidad_jog_mm_s = 0.2       # al mantener un botón de dirección
 velocidad_jog_rapida_mm_s = 3.0  # tras mantenerlo segundos_hasta_rapida; igual a la de arriba = sin cambio
 segundos_hasta_rapida = 2.0
+invertir_direccion = false     # true si el homing parte alejándose del microswitch
 holgura_mm = 0.0               # backlash al invertir; actualizar tras recalibrar con la tuerca nueva
 
 [gpio]                         # numeración BCM
-alejar = 5                     # botón: aleja el carro del home
-acercar = 6                    # botón: acerca el carro al home
-segmentos = [13, 19, 26, 16]   # botones segmento 1, 2, 3, 4
+alejar = 6                     # botón: aleja el carro del home (pin 31)
+acercar = 13                   # botón: acerca el carro al home (pin 33)
+segmentos = [19, 26, 16, 20]   # botones segmento 1, 2, 3, 4 (pines 35, 37, 36, 38)
 leds = 12                      # salida que enciende los LED de la tapa
 leds_activo_alto = true
 
