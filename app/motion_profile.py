@@ -4,8 +4,8 @@ from hal_bsp.home_sensor import HomeSensor
 from app.calibration_store import CalibrationStore
 
 class MotionProfile:
-    PASOS_POR_MM = 400
-    RECORRIDO_MAXIMO_MM = 80
+    PASOS_POR_MM = 1600
+    RECORRIDO_MAXIMO_MM = 120
     margen_seguridad = 1.5
     BACKOFF_MM = 3
     CALIBRATION_ITER = 5

@@ -43,12 +43,15 @@ class StateMachine:
         if key not in self.transition_table:
             return False
         new_state = self.transition_table[key]
-        if self.state is State.SCANNING:
+        
+        if self.state is State.SCANNING and new_state is not State.SCANNING:
             self.scan_phase = None
         elif self.state is State.ERROR:
             self.motion.motion_invalidate_position()
+            
         if new_state is State.FOCUSED:
             self.motion.motion_hold()
+            
         self.state = new_state
         self.target_mm = target_mm
         return True
